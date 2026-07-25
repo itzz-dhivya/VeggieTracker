@@ -1,0 +1,48 @@
+﻿@model List<VeggieTracker.Models.PriceEntry>
+
+@{
+    ViewBag.Title = "Today's Prices";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-success">🛒 Today's Vegetable Prices</h2>
+<p class="text-muted">@DateTime.Now.ToString("dd MMM yyyy")</p>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        No prices updated today!
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-hover">
+        <thead class="table-success">
+            <tr>
+                <th>Vegetable</th>
+                <th>Market</th>
+                <th>Price</th>
+                <th>Unit</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.VegetableName</td>
+                    <td>@item.MarketName</td>
+                    <td>₹ @item.Price</td>
+                    <td>@item.Unit</td>
+                    <td>@item.EntryDate.ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (Session["UserRole"] != null && Session["UserRole"].ToString() == "Admin")
+{
+    <a href="@Url.Action("Add","Price")"
+       class="btn btn-success">+ Add Price</a>
+}

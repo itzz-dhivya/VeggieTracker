@@ -1,0 +1,31 @@
+﻿@model List<VeggieTracker.Models.Vegetable>
+
+@{
+    ViewBag.Title = "Vegetables";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-success">🥕 Vegetables List</h2>
+
+<a href="@Url.Action("Add","Vegetable")"
+   class="btn btn-success mb-3">+ Add Vegetable</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-success">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Category</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Category</td>
+            </tr>
+        }
+    </tbody>
+</table>

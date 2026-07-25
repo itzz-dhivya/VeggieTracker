@@ -1,0 +1,75 @@
+﻿@model VeggieTracker.Models.PriceEntry
+
+@{
+    ViewBag.Title = "Add Price";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-success">➕ Add Today's Price</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        Error: @ViewBag.Error
+    </div>
+}
+
+@using (Html.BeginForm("Add", "Price", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="row">
+        <div class="col-md-5">
+
+            <div class="mb-3">
+                <label>Vegetable</label>
+                <select name="VegetableId" class="form-control">
+                    @if (ViewBag.Vegetables != null)
+                    {
+                        foreach (var veg in ViewBag.Vegetables)
+                        {
+                            <option value="@veg.Id">@veg.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Market</label>
+                <select name="MarketId" class="form-control">
+                    @if (ViewBag.Markets != null)
+                    {
+                        foreach (var market in ViewBag.Markets)
+                        {
+                            <option value="@market.Id">
+                                @market.MarketName
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Price (₹)</label>
+                <input type="number" name="Price"
+                       class="form-control"
+                       placeholder="Enter Price" />
+            </div>
+
+            <div class="mb-3">
+                <label>Unit</label>
+                <select name="Unit" class="form-control">
+                    <option value="Kg">Kg</option>
+                    <option value="100g">100g</option>
+                    <option value="Bundle">Bundle</option>
+                </select>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success">
+                Save Price
+            </button>
+            <a href="@Url.Action("Index","Home")"
+               class="btn btn-secondary">Cancel</a>
+        </div>
+    </div>
+}

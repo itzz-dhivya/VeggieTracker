@@ -1,0 +1,54 @@
+﻿@model VeggieTracker.Models.Vegetable
+
+@{
+    ViewBag.Title = "Add Vegetable";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-success">🥕 Add Vegetable</h2>
+
+@using (Html.BeginForm("Add", "Vegetable", FormMethod.Post))
+{
+    <div class="row">
+        <div class="col-md-5">
+
+            <div class="mb-3">
+                <label>Vegetable Name</label>
+                @Html.TextBoxFor(m => m.Name,
+                    new
+                         {
+                             @class = "form-control",
+                          placeholder = "Enter Vegetable Name"
+                         })
+            </div>
+
+            <div class="mb-3">
+                <label>Category</label>
+                @Html.DropDownListFor(m => m.Category,
+                    new SelectList(new[]
+                    {
+                        "Leafy", "Root", "Fruit Veggie", "Other"
+                    }),
+                    "-- Select Category --",
+                    new { @class = "form-control" })
+            </div>
+
+            <div class="mb-3">
+                <label>Image URL (Optional)</label>
+                @Html.TextBoxFor(m => m.ImageUrl,
+                    new
+                         {
+                             @class = "form-control",
+                          placeholder = "Enter Image URL"
+                         })
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success">
+                Save
+            </button>
+            <a href="@Url.Action("Index","Vegetable")"
+               class="btn btn-secondary">Cancel</a>
+        </div>
+    </div>
+}
